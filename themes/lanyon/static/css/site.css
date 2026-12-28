@@ -63,6 +63,8 @@ h1, h2, h3, h4, h5, h6, strong,
 .page-title, .post-title, .post-title a { color: var(--heading); }
 .masthead { border-bottom-color: var(--bg1); }
 .masthead-title, .masthead-title a { color: var(--fg); }
+/* Sized like a letter: it sits on the text line and is as tall as the d and l beside it. */
+.masthead-logo { display: inline-block; width: auto; height: .75em; margin: 0 .3em 0 0; vertical-align: baseline; border-radius: 0; }
 .post-date, blockquote, abbr { color: var(--fg-dim); }
 blockquote { border-left-color: var(--bg2); }
 hr { border-top-color: var(--bg1); border-bottom: 0; }

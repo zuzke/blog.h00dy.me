@@ -3,10 +3,5 @@ resources/_gen/
 .hugo_build.lock
 .DS_Store
 
-# Original drafts of the first posts: kept here, not pushed to GitHub
-/privacy-blog1
-/gpg-intro.txt
-/blog_test.txt
-
 # Local Claude Code settings
 /.claude/

@@ -8,8 +8,10 @@
   <script src="{{ "js/theme.js" | relURL }}"></script>
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .LinkTitle | lower }} &middot; {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ or .Description site.Params.description }}">
+  <link rel="icon" type="image/png" sizes="96x96" href="{{ "logo.png" | relURL }}">
+  {{- /* Cloudflare and browsers keep CSS for hours. The ?v= part changes when a file does, so edits show right away. */}}
   {{- range slice "poole" "syntax" "lanyon" "site" }}
-  <link rel="stylesheet" href="{{ printf "css/%s.css" . | relURL }}">
+  <link rel="stylesheet" href="{{ printf "css/%s.css" . | relURL }}?v={{ readFile (printf "themes/lanyon/static/css/%s.css" .) | md5 }}">
   {{- end }}
   {{- with (site.GetPage "/posts").OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
@@ -21,7 +23,7 @@
     <div class="masthead">
       <div class="container">
         <h3 class="masthead-title">
-          <a href="{{ "/" | relURL }}" title="home">{{ site.Title }}</a>
+          <a href="{{ "/" | relURL }}" title="home"><img class="masthead-logo" src="{{ "logo-header.png" | relURL }}" alt="" width="120" height="96">{{ site.Title }}</a>
         </h3>
       </div>
       <button type="button" class="theme-button" id="theme" title="switch theme" hidden>
