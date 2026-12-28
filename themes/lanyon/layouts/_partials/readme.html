@@ -1,0 +1,28 @@
+{{- /*
+  Renders a README as the page body. Front matter, one of:
+    readme_repo: owner/name       fetched from GitHub when the site is built
+    readme_file: path/README.md   a file inside this site's folder
+*/ -}}
+{{- $src := "" -}}
+{{- with .Params.readme_file }}{{ $src = readFile . }}{{ end -}}
+{{- with .Params.readme_repo -}}
+  {{- $url := printf "https://raw.githubusercontent.com/%s/HEAD/README.md" . -}}
+  {{- $problem := "" -}}
+  {{- with try (resources.GetRemote $url) -}}
+    {{- with .Err }}{{ $problem = printf "%s" . }}
+    {{- else with .Value }}{{ $src = .Content }}
+    {{- else }}{{ $problem = "not found (private repo, or no README.md?)" }}{{ end -}}
+  {{- end -}}
+  {{- with $problem -}}
+    {{- /* Fail a real build so a broken page is never deployed; keep local preview usable offline. */ -}}
+    {{- if hugo.IsServer }}{{ warnf "README %s: %s" $url . }}{{ else }}{{ errorf "README %s: %s" $url . }}{{ end -}}
+    {{- $src = printf "*Could not load %s.*" $url -}}
+  {{- end -}}
+{{- end -}}
+{{- $html := $src | $.RenderString (dict "display" "block") -}}
+{{- with .Params.readme_repo -}}
+  {{- /* Relative images and links point into the repository, not this site. */ -}}
+  {{- $html = $html | replaceRE `(<img[^>]*\ssrc=")(?:\./)?([^":#/][^":]*")` (printf "${1}https://raw.githubusercontent.com/%s/HEAD/${2}" .) -}}
+  {{- $html = $html | replaceRE `(<a[^>]*\shref=")(?:\./)?([^":#/][^":]*")` (printf "${1}https://github.com/%s/blob/HEAD/${2}" .) -}}
+{{- end -}}
+{{- return (safeHTML $html) -}}

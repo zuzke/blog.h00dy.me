@@ -1,0 +1,43 @@
+baseURL = 'https://blog.h00dy.me/'
+locale = 'en-us'
+title = 'digital ablogogies'
+theme = 'lanyon'
+enableRobotsTXT = true
+# Posts carry a plain date. Without this, a post written just after midnight
+# stays hidden until the build server's UTC clock catches up.
+buildFuture = true
+# No tags or categories.
+disableKinds = ['taxonomy', 'term']
+
+# The feed is /posts/index.xml. A home page feed would also include the about page.
+[outputs]
+  home = ['html']
+
+[params]
+  sidebarTitle = "h00dy's blog"
+  description = 'thoughts, privacy, and things i wana write about'
+
+[menus]
+  [[menus.main]]
+    name = 'home'
+    pageRef = '/'
+    weight = 10
+  [[menus.main]]
+    name = 'posts'
+    pageRef = '/posts'
+    weight = 20
+  [[menus.main]]
+    name = 'about'
+    pageRef = '/about'
+    weight = 30
+
+[markup.highlight]
+  noClasses = false
+[markup.goldmark.extensions.typographer]
+  disable = true
+[markup.goldmark.parser.attribute]
+  block = true
+[markup.goldmark.renderer]
+  # READMEs often contain raw HTML (logos, centred headers), so it is allowed.
+  # Only render READMEs from repositories you trust.
+  unsafe = true

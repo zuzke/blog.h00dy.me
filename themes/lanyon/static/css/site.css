@@ -1,0 +1,119 @@
+/* Additions on top of Lanyon. poole.css and lanyon.css are the unmodified originals. */
+@font-face { font-family: "PT Serif"; font-weight: 400; font-display: swap; src: url("../fonts/pt-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "PT Serif"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/pt-serif-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "PT Serif"; font-weight: 700; font-display: swap; src: url("../fonts/pt-serif-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "PT Sans"; font-weight: 400; font-display: swap; src: url("../fonts/pt-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "PT Sans"; font-weight: 700; font-display: swap; src: url("../fonts/pt-sans-latin-700-normal.woff2") format("woff2"); }
+
+.content h2 { margin-top: 2rem; }
+.content { overflow-wrap: break-word; }
+/* Lanyon's rule breaks code mid-word; scroll long lines instead. */
+pre { white-space: pre; word-break: normal; overflow-x: auto; }
+/* Badges and inline icons in READMEs should sit on one line. */
+p a img, p img + img { display: inline-block; margin: 0; border-radius: 0; }
+
+/* Themes. The button in the header cycles through them; gruvbox is the default. */
+
+/* https://github.com/morhetz/gruvbox */
+[data-theme="gruvbox"] {
+  color-scheme: dark;
+  --bg-hard: #1d2021;
+  --bg: #282828;
+  --bg1: #3c3836;
+  --bg2: #504945;
+  --fg: #ebdbb2;
+  --fg-dim: #a89984;
+  --heading: #fabd2f;
+  --link: #83a598;
+  --accent: #fe8019;
+  --icon: brightness(2.4);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-hard: #0d0d0d;
+  --bg: #161616;
+  --bg1: #2a2a2a;
+  --bg2: #444;
+  --fg: #ddd;
+  --fg-dim: #a0a0a0;
+  --heading: #fff;
+  --link: #6cb6ff;
+  --accent: #ff9580;
+  --icon: brightness(2.4);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-hard: #f6f6f6;
+  --bg: #fff;
+  --bg1: #ececec;
+  --bg2: #ddd;
+  --fg: #444;
+  --fg-dim: #6b6b6b;
+  --heading: #303030;
+  --link: #1a6fae;
+  --accent: #a83c46;
+  --icon: none;
+}
+
+html, body { background-color: var(--bg); }
+body { color: var(--fg); }
+a, .related-posts li a:hover { color: var(--link); }
+a:hover, a:focus { color: var(--accent); }
+h1, h2, h3, h4, h5, h6, strong,
+.page-title, .post-title, .post-title a { color: var(--heading); }
+.masthead { border-bottom-color: var(--bg1); }
+.masthead-title, .masthead-title a { color: var(--fg); }
+.post-date, blockquote, abbr { color: var(--fg-dim); }
+blockquote { border-left-color: var(--bg2); }
+hr { border-top-color: var(--bg1); border-bottom: 0; }
+
+code { color: var(--accent); background-color: var(--bg1); }
+pre, .chroma { color: var(--fg); background-color: var(--bg-hard); }
+pre code { color: inherit; background-color: transparent; }
+.message { color: var(--fg); background-color: var(--bg1); }
+
+table, td, th { border-color: var(--bg2); }
+tbody tr:nth-child(odd) td, tbody tr:nth-child(odd) th { background-color: var(--bg-hard); }
+
+.pagination { color: var(--bg2); }
+.pagination-item { border-color: var(--bg1); }
+a.pagination-item:hover { background-color: var(--bg1); }
+
+.sidebar { color: var(--fg-dim); background-color: var(--bg-hard); }
+.sidebar a { color: var(--fg); }
+.sidebar-nav, .sidebar-nav-item { border-color: var(--bg1); }
+.sidebar-nav-item.active, a.sidebar-nav-item:hover, a.sidebar-nav-item:focus { color: var(--heading); background-color: var(--bg1); }
+.sidebar-toggle { background-color: var(--bg); }
+.sidebar-toggle:active,
+#sidebar-checkbox:focus ~ .sidebar-toggle,
+#sidebar-checkbox:checked ~ .sidebar-toggle { background-color: var(--bg1); }
+.sidebar-toggle::before,
+#sidebar-checkbox:focus ~ .sidebar-toggle::before,
+#sidebar-checkbox:checked ~ .sidebar-toggle::before {
+  /* Lanyon's grey icon, brightened on dark backgrounds. */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='%23555' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' d='M2.5 11.5A.5.5 0 013 11h10a.5.5 0 010 1H3a.5.5 0 01-.5-.5zm0-4A.5.5 0 013 7h10a.5.5 0 010 1H3a.5.5 0 01-.5-.5zm0-4A.5.5 0 013 3h10a.5.5 0 010 1H3a.5.5 0 01-.5-.5z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  filter: var(--icon);
+}
+
+.theme-button {
+  position: absolute;
+  top: calc(1.8125rem - 21px);
+  right: 1rem;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--fg);
+  background-color: var(--bg);
+  border: 1px solid var(--bg2);
+  border-radius: .4rem;
+  cursor: pointer;
+}
+/* Only the current theme's icon shows. */
+.theme-button svg { display: none; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* A 7x6 pixel heart in gruvbox red. Keep its size a multiple of 7x6 so the blocks stay sharp. */
+.theme-button .icon-gruvbox { width: 21px; height: 18px; fill: #fb4934; stroke: none; shape-rendering: crispEdges; }
+[data-theme="gruvbox"] .icon-gruvbox,
+[data-theme="dark"] .icon-dark,
+[data-theme="light"] .icon-light { display: block; }
+.theme-button:hover { background-color: var(--bg1); }
+@media print { .theme-button { display: none; } }

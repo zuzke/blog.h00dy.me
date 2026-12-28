@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{- range first 1 (where site.RegularPages "Section" "posts") }}
+{{ partial "post.html" . }}
+{{- end }}
+<p><a href="{{ "/posts/" | relURL }}">all posts</a></p>
+{{ end }}

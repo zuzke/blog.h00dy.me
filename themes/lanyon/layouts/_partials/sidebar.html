@@ -1,0 +1,16 @@
+<input type="checkbox" class="sidebar-checkbox" id="sidebar-checkbox" aria-label="Toggle sidebar">
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-item"><p>{{ site.Params.sidebarTitle }}</p></div>
+  <nav class="sidebar-nav">
+    {{- $page := . }}
+    {{- range site.Menus.main }}
+    {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
+    {{- if and .Page (not .Page.IsHome) (eq $page.Section .Page.Section) (ne $page.Section "") }}{{ $active = true }}{{ end }}
+    <a class="sidebar-nav-item{{ if $active }} active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
+    {{- end }}
+    {{- with (site.GetPage "/posts").OutputFormats.Get "rss" }}
+    <a class="sidebar-nav-item" href="{{ .RelPermalink }}">rss</a>
+    {{- end }}
+  </nav>
+  <div class="sidebar-item"><p>&copy; {{ now.Year }} hack the planet</p></div>
+</div>

@@ -1,0 +1,13 @@
+{{- $readme := "" }}
+{{- if or .Params.readme_repo .Params.readme_file }}{{ $readme = partial "readme.html" . }}{{ end }}
+<article class="post">
+  {{- if not (findRE `<h1[\s>]` $readme 1) }}
+  <h1 class="post-title">{{ .Title }}</h1>
+  {{- end }}
+  {{ partial "meta.html" . }}
+  {{ .Content }}
+  {{ $readme }}
+  {{- with .Params.readme_repo }}
+  <p><a href="https://github.com/{{ . }}">view on github</a></p>
+  {{- end }}
+</article>

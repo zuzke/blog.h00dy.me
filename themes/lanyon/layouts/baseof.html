@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" data-theme="gruvbox">
+<head>
+  <meta charset="utf-8">
+  {{- /* Same as static/_headers, which hugo server ignores. Cloudflare hotlink protection blocks img.h00dy.me images sent with a localhost referrer. */}}
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="{{ "js/theme.js" | relURL }}"></script>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .LinkTitle | lower }} &middot; {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ or .Description site.Params.description }}">
+  {{- range slice "poole" "syntax" "lanyon" "site" }}
+  <link rel="stylesheet" href="{{ printf "css/%s.css" . | relURL }}">
+  {{- end }}
+  {{- with (site.GetPage "/posts").OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+  {{- end }}
+</head>
+<body>
+  {{ partial "sidebar.html" . }}
+  <div class="wrap">
+    <div class="masthead">
+      <div class="container">
+        <h3 class="masthead-title">
+          <a href="{{ "/" | relURL }}" title="home">{{ site.Title }}</a>
+        </h3>
+      </div>
+      <button type="button" class="theme-button" id="theme" title="switch theme" hidden>
+        <svg class="icon-gruvbox" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1h-2zM4 0h2v1h-2zM0 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/></svg>
+        <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>
+        <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      </button>
+    </div>
+    <main class="container content">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  <label for="sidebar-checkbox" class="sidebar-toggle"></label>
+</body>
+</html>
